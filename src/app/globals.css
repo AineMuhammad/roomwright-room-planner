@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. Rebrand the kit by editing these values: every component reads
+ * colour, radius and elevation through the Tailwind theme mapping below.
+ */
+:root {
+  /* Surfaces */
+  --color-bg: #f5f5f3;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f4f4f2;
+  --color-surface-sunken: #ecebe8;
+  --color-border: #e5e4e0;
+  --color-border-strong: #d3d2cc;
+
+  /* Text */
+  --color-text: #17181a;
+  --color-text-muted: #5f6168;
+  --color-text-subtle: #6f7178;
+
+  /* Brand */
+  --color-primary: #1d5b4c;
+  --color-primary-hover: #164a3d;
+  --color-primary-soft: #e5efeb;
+  --color-primary-contrast: #ffffff;
+  --color-accent: #c86a3c;
+  --color-accent-soft: #f8ebe3;
+
+  /* Feedback */
+  --color-danger: #b4301d;
+  --color-danger-soft: #fcecea;
+  --color-success: #1b7348;
+  --color-success-soft: #e6f4ec;
+  --color-focus: #2f6fe4;
+
+  /* Floor plan */
+  --plan-bg: #fafaf8;
+  --plan-grid: #efeeea;
+  --plan-grid-major: #e0dfda;
+  --plan-wall: #26282c;
+  --plan-room: #f1ece3;
+  --plan-item: #ffffff;
+  --plan-item-stroke: #8d9097;
+  --plan-selected: #2f6fe4;
+  --plan-invalid: #d63a26;
+  --plan-dimension: #4f5258;
+  --plan-opening: #fafaf8;
+
+  /* Shape and depth */
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 18px;
+  --shadow-xs: 0 1px 2px rgb(20 21 24 / 0.05);
+  --shadow-sm: 0 1px 2px rgb(20 21 24 / 0.06), 0 1px 3px rgb(20 21 24 / 0.06);
+  --shadow-md: 0 6px 16px -4px rgb(20 21 24 / 0.1), 0 2px 4px -2px rgb(20 21 24 / 0.06);
+  --shadow-lg: 0 24px 48px -12px rgb(20 21 24 / 0.22), 0 6px 16px -6px rgb(20 21 24 / 0.1);
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@theme inline {
+  --color-bg: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-surface-muted: var(--color-surface-muted);
+  --color-surface-sunken: var(--color-surface-sunken);
+  --color-border: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+  --color-text: var(--color-text);
+  --color-text-muted: var(--color-text-muted);
+  --color-text-subtle: var(--color-text-subtle);
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-primary-soft: var(--color-primary-soft);
+  --color-primary-contrast: var(--color-primary-contrast);
+  --color-accent: var(--color-accent);
+  --color-accent-soft: var(--color-accent-soft);
+  --color-danger: var(--color-danger);
+  --color-danger-soft: var(--color-danger-soft);
+  --color-success: var(--color-success);
+  --color-success-soft: var(--color-success-soft);
+  --color-focus: var(--color-focus);
+  --radius-ui-sm: var(--radius-sm);
+  --radius-ui: var(--radius);
+  --radius-ui-lg: var(--radius-lg);
+  --radius-ui-xl: var(--radius-xl);
+  --shadow-ui-xs: var(--shadow-xs);
+  --shadow-ui-sm: var(--shadow-sm);
+  --shadow-ui-md: var(--shadow-md);
+  --shadow-ui-lg: var(--shadow-lg);
+  --font-sans: var(--font-sans);
+}
+
+html,
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.015em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-primary-soft);
+}
+
+/* Dialog entrance: fade + rise, with a blurred backdrop. */
+dialog[open] {
+  animation: dialog-in 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+dialog::backdrop {
+  background: rgb(15 16 18 / 0.4);
+  backdrop-filter: blur(2px);
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+.sheet-in {
+  animation: sheet-in 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes sheet-in {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+
+/* Subtle dotted backdrop used behind plan previews. */
+.dot-grid {
+  background-color: var(--plan-bg);
+  background-image: radial-gradient(var(--plan-grid-major) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+/* Thin, unobtrusive scrollbars in side panels. */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-strong) transparent;
+}
+
+/* Plan text stays legible over walls and furniture. */
+.plan-label {
+  paint-order: stroke;
+  stroke: var(--plan-bg);
+  stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

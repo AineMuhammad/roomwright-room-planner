@@ -1,0 +1,22 @@
+name: roomwright
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: roomwright
+      POSTGRES_PASSWORD: roomwright
+      POSTGRES_DB: roomwright
+    ports:
+      - "5438:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./docker/create-test-db.sql:/docker-entrypoint-initdb.d/create-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U roomwright -d roomwright"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  db-data:
