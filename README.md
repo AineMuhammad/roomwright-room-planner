@@ -10,10 +10,7 @@ typed and tested, so you can rebrand it, swap the catalog, or build a product on
 
 ## Screenshots
 
-<!-- Replace with your own captures, e.g. docs/screenshots/editor.png -->
-| Editor (2D + 3D) | Walkthrough | Mobile |
-| --- | --- | --- |
-| _screenshot placeholder_ | _screenshot placeholder_ | _screenshot placeholder_ |
+![Split view: 2D plan and 3D model of the demo apartment](docs/screenshots/editor.jpg)
 
 ## Features
 
