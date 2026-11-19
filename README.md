@@ -153,3 +153,7 @@ drizzle/                  SQL migrations
 - **Auth providers:** add any Auth.js provider in `src/auth.ts`.
 
 See [DECISIONS.md](DECISIONS.md) for design choices and [CREDITS.md](CREDITS.md) for asset licenses.
+
+## License
+
+Commercial license — see [LICENSE.md](LICENSE.md). Not for redistribution or resale as source code. Third-party asset credits are in [CREDITS.md](CREDITS.md).
