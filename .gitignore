@@ -24,3 +24,5 @@ coverage/
 .DS_Store
 *.log
 .vercel
+.env*
+!.env.example
